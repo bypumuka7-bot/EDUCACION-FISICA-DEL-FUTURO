@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+/* Fondo inmersivo */
+.bg-space-gradient {
+  background: radial-gradient(circle at 10% 20%, #0c1033 0%, #050614 100%);
+}
+
+.stars-bg {
+  background-image: 
+      radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 150px 200px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 300px 400px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 600px 100px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 800px 500px, #ffffff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 400px 400px;
+  opacity: 0.3;
+  animation: moveStars 100s linear infinite;
+}
+
+@keyframes moveStars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1000px); }
+}
+
+/* Efecto Glassmorphism profesional */
+.glass {
+  background: rgba(16, 23, 54, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.font-futurista {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.bubble-model { border-radius: 20px 20px 20px 0; }
+.bubble-user { border-radius: 20px 20px 0 20px; }
+
+/* Animaciones de entrada de mensajes */
+@keyframes fadeInSlideUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-message {
+  animation: fadeInSlideUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Scrollbar futurista */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #3b82f6;
+  border-radius: 10px;
+}
+
+/* Animación de "Escribiendo..." */
+.typing-dot {
+  animation: typing 1.4s infinite;
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 1px;
+  background-color: #93c5fd;
+  border-radius: 50%;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
